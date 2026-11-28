@@ -1,0 +1,3202 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samuel EXAM — Calcolatore Trasparente del Valore di Casa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f3ee;
+      --bg-subtle: #ede8df;
+      --surface: #ffffff;
+      --surface-warm: #fbf9f5;
+      --ink: #13222b;
+      --ink-soft: #43525c;
+      --muted: #6f7d86;
+      --border: #e3dcd0;
+      --border-strong: #cfc5b4;
+      --navy: #142834;
+      --navy-light: #1f3c4d;
+      --gold: #b68a47;
+      --gold-dark: #936b30;
+      --gold-soft: rgba(182, 138, 71, 0.13);
+      --green: #1d7a54;
+      --green-soft: rgba(29, 122, 84, 0.11);
+      --red: #b94a3a;
+      --red-soft: rgba(185, 74, 58, 0.11);
+      --amber: #b37415;
+      --amber-soft: rgba(179, 116, 21, 0.12);
+      --blue-soft: rgba(31, 60, 77, 0.07);
+      --shadow-sm: 0 2px 10px rgba(19, 34, 43, 0.05);
+      --shadow-md: 0 12px 34px rgba(19, 34, 43, 0.08);
+      --shadow-lg: 0 24px 56px rgba(19, 34, 43, 0.13);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ============ NAVBAR ============ */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      display: grid;
+      place-items: center;
+      color: #e6c68b;
+      box-shadow: 0 6px 16px rgba(20, 40, 52, 0.22);
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      line-height: 1.05;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-weight: 600;
+      font-size: 0.87rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      padding: 10px 18px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(20, 40, 52, 0.2);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(20, 40, 52, 0.28);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(147, 107, 48, 0.24);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--navy);
+      background: var(--surface-warm);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-soft);
+      padding: 8px 12px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-subtle);
+      color: var(--ink);
+    }
+
+    /* ============ HERO ============ */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 84% 22%, rgba(182, 138, 71, 0.22) 0%, rgba(182, 138, 71, 0) 45%),
+        radial-gradient(circle at 12% 88%, rgba(44, 96, 122, 0.28) 0%, rgba(20, 40, 52, 0) 50%),
+        linear-gradient(135deg, #102029 0%, #17303e 55%, #1e3b4c 100%);
+      color: #ffffff;
+      padding: 58px 24px 66px;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(182, 138, 71, 0.16);
+      border: 1px solid rgba(230, 198, 139, 0.34);
+      color: #ebd09b;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-eyebrow .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #4de09d;
+      box-shadow: 0 0 0 4px rgba(77, 224, 157, 0.22);
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.35rem, 4.2vw, 3.6rem);
+      font-weight: 600;
+      line-height: 1.07;
+      letter-spacing: -0.01em;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: #e8c78a;
+    }
+
+    .hero-desc {
+      color: rgba(239, 244, 247, 0.86);
+      font-size: 1.02rem;
+      max-width: 600px;
+      margin-bottom: 24px;
+    }
+
+    .hero-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .hero-kpi {
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-kpi .kpi-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(235, 208, 155, 0.92);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .hero-kpi .kpi-value {
+      font-family: var(--font-serif);
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .hero-kpi .kpi-sub {
+      font-size: 0.78rem;
+      color: rgba(232, 239, 244, 0.74);
+      margin-top: 4px;
+    }
+
+    /* ============ MAIN CONTAINER ============ */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section {
+      padding: 38px 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.6vw, 2.3rem);
+      font-weight: 700;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+
+    .section-subtitle {
+      font-size: 0.93rem;
+      color: var(--muted);
+      max-width: 680px;
+      margin-top: 5px;
+    }
+
+    /* ============ PRESET STRIP ============ */
+    .presets-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: -28px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .preset-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-sans);
+    }
+
+    .preset-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow-md);
+    }
+
+    .preset-card.active {
+      border-color: var(--navy);
+      background: linear-gradient(180deg, #ffffff 0%, #f8f5ef 100%);
+      box-shadow: 0 0 0 2px rgba(20, 40, 52, 0.12), var(--shadow-md);
+    }
+
+    .preset-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .preset-tag {
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .preset-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .preset-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ============ HOW IT WORKSPLAIN GUIDE ============ */
+    .guide-strip {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 13px;
+    }
+
+    .guide-step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .guide-step strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .guide-step p {
+      font-size: 0.81rem;
+      color: var(--ink-soft);
+      line-height: 1.48;
+    }
+
+    /* ============ VALUATOR STUDIO LAYOUT ============ */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.92fr);
+      gap: 26px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-pad {
+      padding: 28px;
+    }
+
+    .form-group-block {
+      padding-bottom: 26px;
+      margin-bottom: 26px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .form-group-block:last-child {
+      padding-bottom: 0;
+      margin-bottom: 0;
+      border-bottom: none;
+    }
+
+    .block-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .block-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .block-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--navy);
+      color: #e9c98f;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .block-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .block-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Area slider + input */
+    .area-control {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .area-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .field-sub {
+      font-size: 0.77rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    .area-right-box {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .sqm-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .area-input-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 4px 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .area-input-wrap:focus-within {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(20, 40, 52, 0.1);
+    }
+
+    .area-input-wrap input {
+      width: 96px;
+      border: none;
+      outline: none;
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+      background: transparent;
+    }
+
+    .area-unit {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-left: 8px;
+      padding-left: 8px;
+      border-left: 1px solid var(--border);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 3px solid #ffffff;
+      box-shadow: 0 3px 10px rgba(20, 40, 52, 0.35);
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+
+    .range-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* Numeric steppers grid */
+    .counters-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .counter-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .counter-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .counter-icon {
+      color: var(--gold-dark);
+      display: inline-flex;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+    }
+
+    .step-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: none;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all 0.15s;
+    }
+
+    .step-btn:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    .stepper input {
+      width: 54px;
+      border: none;
+      outline: none;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: transparent;
+    }
+
+    /* Parking & Furnishing */
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 16px;
+    }
+
+    .segmented-wrap {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+    }
+
+    .pill-group {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill-group.cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .pill-group.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .choice-btn {
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      padding: 11px 8px;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .choice-btn small {
+      font-size: 0.69rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .choice-btn:hover {
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+
+    .choice-btn.selected {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(20, 40, 52, 0.2);
+    }
+
+    .choice-btn.selected small {
+      color: rgba(235, 208, 155, 0.92);
+    }
+
+    /* Amenity Toggle Cards */
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .amenity-card {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 14px 16px;
+      background: var(--surface-warm);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .amenity-card:hover {
+      border-color: var(--gold);
+      background: #ffffff;
+    }
+
+    .amenity-card.checked {
+      background: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 6px 18px rgba(20, 40, 52, 0.08);
+    }
+
+    .amenity-card input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .amenity-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--bg-subtle);
+      color: var(--ink-soft);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: all 0.18s;
+    }
+
+    .amenity-card.checked .amenity-icon {
+      background: var(--navy);
+      color: #e8c78a;
+    }
+
+    .amenity-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .amenity-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .amenity-impact {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .amenity-card.checked .amenity-impact {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .toggle-switch {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: #d5cec2;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s;
+    }
+
+    .amenity-card.checked .toggle-switch {
+      background: var(--green);
+    }
+
+    .amenity-card.checked .toggle-switch::after {
+      transform: translateX(18px);
+    }
+
+    /* Model selector footer in form */
+    .model-bar {
+      margin-top: 22px;
+      padding: 15px 18px;
+      background: var(--bg-subtle);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .model-bar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .model-bar label {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .model-select {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 8px 12px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .model-bar-note {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* ============ RIGHT STICKY VALUATION DOSSIER ============ */
+    .dossier-sticky {
+      position: sticky;
+      top: 94px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .valuation-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .val-header {
+      background: linear-gradient(145deg, #12232d 0%, #1d3948 100%);
+      color: #ffffff;
+      padding: 26px 26px 24px;
+      position: relative;
+    }
+
+    .val-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .segment-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(182, 138, 71, 0.22);
+      border: 1px solid rgba(235, 208, 155, 0.4);
+      color: #f2d59d;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .model-pill {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.1);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .val-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .val-price {
+      font-family: var(--font-serif);
+      font-size: clamp(2.3rem, 3.6vw, 3.1rem);
+      font-weight: 700;
+      line-height: 1.05;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .val-subline {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.81rem;
+      color: rgba(236, 243, 247, 0.84);
+    }
+
+    .val-body {
+      padding: 22px 26px 26px;
+    }
+
+    .extrapolation-alert {
+      display: none;
+      margin-bottom: 14px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-soft);
+      border: 1px solid rgba(179, 116, 21, 0.28);
+      color: #7c4f0a;
+      font-size: 0.8rem;
+      font-weight: 500;
+      line-height: 1.45;
+    }
+
+    .extrapolation-alert.visible {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+    }
+
+    .segment-advice {
+      margin-bottom: 16px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--blue-soft);
+      border-left: 3px solid var(--navy);
+      font-size: 0.79rem;
+      color: var(--ink-soft);
+      line-height: 1.48;
+    }
+
+    .segment-advice.luxury-note {
+      background: var(--amber-soft);
+      border-left-color: var(--amber);
+      color: #6f4609;
+    }
+
+    .segment-advice strong {
+      color: var(--ink);
+    }
+
+    /* Forchetta di mercato */
+    .range-box {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 16px;
+      margin-bottom: 16px;
+    }
+
+    .range-box-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .range-values {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .range-col strong {
+      display: block;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .range-col span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .range-col.right {
+      text-align: right;
+    }
+
+    .range-sep {
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+    }
+
+    /* Market gauge */
+    .gauge-block {
+      margin-bottom: 18px;
+    }
+
+    .gauge-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .gauge-track {
+      position: relative;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d7e2e8 0%, #86a6b8 38%, #c79f5e 74%, #142834 100%);
+    }
+
+    .gauge-marker {
+      position: absolute;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 4px solid var(--navy);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 3px 8px rgba(19, 34, 43, 0.35);
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    /* Summary chips */
+    .summary-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 20px;
+    }
+
+    .chip {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .chip.highlight {
+      background: var(--gold-soft);
+      border-color: rgba(182, 138, 71, 0.3);
+      color: var(--gold-dark);
+    }
+
+    .dossier-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .dossier-actions .btn-full {
+      grid-column: span 2;
+    }
+
+    /* Upgrade advisor mini-card */
+    .advisor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .advisor-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .advisor-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .advisor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .advisor-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+    }
+
+    .advisor-item strong {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--ink);
+    }
+
+    .advisor-item span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .advisor-apply {
+      border: 1px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .advisor-apply:hover {
+      background: var(--navy);
+      color: #ffffff;
+    }
+
+    /* ============ EXPLAINABILITY / FEATURE BREAKDOWN ============ */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .legend-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.77rem;
+      color: var(--ink-soft);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .breakdown-row {
+      display: grid;
+      grid-template-columns: 185px 1fr 118px;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.84rem;
+    }
+
+    .bd-label {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .bd-label strong {
+      font-size: 0.84rem;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bd-label span {
+      font-size: 0.73rem;
+      color: var(--muted);
+    }
+
+    .bd-bar-track {
+      position: relative;
+      height: 12px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bd-bar-center {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1.5px;
+      background: var(--border-strong);
+      z-index: 2;
+    }
+
+    .bd-bar-fill {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      border-radius: 999px;
+      transition: all 0.3s ease;
+    }
+
+    .bd-bar-fill.pos {
+      left: 50%;
+      background: linear-gradient(90deg, #279165, #1d7a54);
+    }
+
+    .bd-bar-fill.neg {
+      right: 50%;
+      background: linear-gradient(270deg, #cf5d4d, #b94a3a);
+    }
+
+    .bd-val {
+      text-align: right;
+      font-weight: 700;
+      font-size: 0.84rem;
+    }
+
+    .bd-val.pos {
+      color: var(--green);
+    }
+
+    .bd-val.neg {
+      color: var(--red);
+    }
+
+    .bd-val.neutral {
+      color: var(--muted);
+    }
+
+    .base-summary-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+    }
+
+    .base-summary-box strong {
+      font-size: 0.98rem;
+      color: var(--ink);
+    }
+
+    .total-summary-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--navy);
+      color: #ffffff;
+      margin-top: 16px;
+      font-size: 0.87rem;
+    }
+
+    .total-summary-box strong {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #f2d59d;
+    }
+
+    /* ============ MODEL COMPARISON TABLE ============ */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 13px 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr.active-model-row {
+      background: var(--gold-soft);
+    }
+
+    .best-tag {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: var(--navy);
+      color: #ebd09b;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 5px;
+      vertical-align: middle;
+    }
+
+    .plain-info-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      font-size: 0.81rem;
+      color: var(--ink-soft);
+      line-height: 1.52;
+    }
+
+    .plain-info-box strong {
+      color: var(--ink);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    details.tech-details {
+      margin-top: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      padding: 10px 14px;
+      font-size: 0.78rem;
+      color: var(--ink-soft);
+    }
+
+    details.tech-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--ink);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    details.tech-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.tech-details summary::after {
+      content: "+";
+      font-size: 1rem;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    details.tech-details[open] summary::after {
+      content: "−";
+    }
+
+    details.tech-details p {
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    /* ============ SAVED VALUATIONS HISTORY ============ */
+    .saved-empty {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .saved-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .saved-card {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .saved-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .saved-price {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .saved-date {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .saved-specs {
+      font-size: 0.8rem;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .saved-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+
+    .saved-actions button {
+      flex: 1;
+      font-size: 0.76rem;
+      padding: 7px 10px;
+    }
+
+    /* ============ FOOTER ============ */
+    footer {
+      margin-top: 32px;
+      background: var(--navy);
+      color: rgba(239, 244, 247, 0.78);
+      padding: 40px 24px;
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-brand strong {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: #ffffff;
+      display: block;
+    }
+
+    .footer-note {
+      max-width: 600px;
+      line-height: 1.55;
+      color: rgba(239, 244, 247, 0.7);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: var(--navy);
+      color: #ffffff;
+      padding: 13px 18px;
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      font-size: 0.86rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+      border-left: 4px solid var(--gold);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ============ RESPONSIVE ============ */
+    @media (max-width: 1060px) {
+      .hero-inner,
+      .studio-grid,
+      .analytics-grid,
+      .guide-strip {
+        grid-template-columns: 1fr;
+      }
+      .presets-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .dossier-sticky {
+        position: static;
+      }
+      .saved-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+      .presets-grid,
+      .counters-grid,
+      .two-col-grid,
+      .amenities-grid,
+      .saved-grid {
+        grid-template-columns: 1fr;
+      }
+      .breakdown-row {
+        grid-template-columns: 125px 1fr 96px;
+        gap: 8px;
+      }
+      .card-pad {
+        padding: 20px;
+      }
+      .hero {
+        padding: 40px 18px 54px;
+      }
+    }
+
+    /* ============ PRINT DOSSIER STYLE ============ */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .navbar, .presets-grid, .guide-strip, .advisor-card, .dossier-actions, .model-bar, #storico, footer, .toast {
+        display: none !important;
+      }
+      .hero {
+        background: #142834 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        padding: 24px !important;
+      }
+      .studio-grid, .analytics-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .card, .valuation-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+            <path d="M9.5 20v-6h5v6"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <strong>Aurelia Immobiliare</strong>
+          <span>Stima Chiaro &amp; Trasparente</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigazione principale">
+        <a href="#valutatore">Calcola Valore</a>
+        <a href="#analisi">Perché Questo Prezzo</a>
+        <a href="#modelli">Affidabilità</a>
+        <a href="#storico">Case Salvate</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-outline" id="btnResetTop">Ripristina Casa Media</button>
+        <button type="button" class="btn btn-gold" id="btnPrintTop">Stampa Scheda</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          Valutazione Immobiliare Guidata • Basata su 545 Vendite Reali
+        </div>
+        <h1>Scopri quanto può valere una <em>casa</em> in modo semplice e trasparente</h1>
+        <p class="hero-desc">
+          Inserisci le caratteristiche dell'abitazione — spazi, stanze, parcheggio, arredamento e comfort — oppure parti da uno dei profili pronti qui sotto.
+          Vedrai subito una <strong>fascia di prezzo realistica</strong> e un riepilogo chiaro, voce per voce, di quanti euro aggiunge o toglie ciascun elemento.
+        </p>
+      </div>
+
+      <div class="hero-kpi-grid">
+        <div class="hero-kpi">
+          <div class="kpi-label">Case Reali Analizzate</div>
+          <div class="kpi-value tabular">545</div>
+          <div class="kpi-sub">Compravendite storiche usate come confronto</div>
+        </div>
+        <div class="hero-kpi">
+          <div class="kpi-label">Elementi Valutati</div>
+          <div class="kpi-value tabular">12</div>
+          <div class="kpi-sub">Metratura, stanze, comfort, auto e arredo</div>
+        </div>
+        <div class="hero-kpi">
+          <div class="kpi-label">Oscillazione Media</div>
+          <div class="kpi-value tabular">± 700 mila €</div>
+          <div class="kpi-sub">Scarto medio rispetto al prezzo reale di vendita</div>
+        </div>
+        <div class="hero-kpi">
+          <div class="kpi-label">Precisione della Stima</div>
+          <div class="kpi-value tabular">67%</div>
+          <div class="kpi-sub">Spiega 2/3 delle differenze di prezzo tra immobili</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK PRESET CARDS + PLAIN 3-STEP GUIDE -->
+  <div class="container">
+    <div class="presets-grid" role="group" aria-label="Profili immobiliari di esempio">
+      <button type="button" class="preset-card" data-preset="compact">
+        <div class="preset-top">
+          <span class="preset-tag">Essenziale</span>
+          <span class="preset-meta tabular">~334 m² (3.600 piedi²)</span>
+        </div>
+        <h3>Appartamento Semplice</h3>
+        <div class="preset-meta">2 camere • 1 bagno • 1 piano • Vuota</div>
+      </button>
+
+      <button type="button" class="preset-card active" data-preset="family">
+        <div class="preset-top">
+          <span class="preset-tag">Più Richiesto</span>
+          <span class="preset-meta tabular">~465 m² (5.000 piedi²)</span>
+        </div>
+        <h3>Casa per Famiglia</h3>
+        <div class="preset-meta">3 camere • 2 bagni • 2 piani • Clima • 1 auto</div>
+      </button>
+
+      <button type="button" class="preset-card" data-preset="prestige">
+        <div class="preset-top">
+          <span class="preset-tag">Zona Pregio</span>
+          <span class="preset-meta tabular">~689 m² (7.420 piedi²)</span>
+        </div>
+        <h3>Villa Residenziale</h3>
+        <div class="preset-meta">4 camere • 2 bagni • 3 piani • Quartiere ambito</div>
+      </button>
+
+      <button type="button" class="preset-card" data-preset="luxury">
+        <div class="preset-top">
+          <span class="preset-tag">Lusso Completo</span>
+          <span class="preset-meta tabular">~925 m² (9.960 piedi²)</span>
+        </div>
+        <h3>Dimora Esclusiva</h3>
+        <div class="preset-meta">4 camere • 4 bagni • 4 piani • Tutti i comfort</div>
+      </button>
+    </div>
+
+    <!-- 3-STEP PLAIN GUIDE FOR NON-TECHNICAL USERS -->
+    <div class="guide-strip" aria-label="Come leggere la valutazione">
+      <div class="guide-step">
+        <span class="guide-step-num">1</span>
+        <div>
+          <strong>Descrivi l'immobile</strong>
+          <p>Scegli un esempio pronto qui sopra oppure personalizza spazi, stanze, parcheggio e comfort nel modulo a sinistra.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="guide-step-num">2</span>
+        <div>
+          <strong>Guarda la fascia di prezzo</strong>
+          <p>Nessuna formula indovina l'euro esatto: usa la <em>fascia prudente – massima</em> a destra per orientare una trattativa reale.</p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <span class="guide-step-num">3</span>
+        <div>
+          <strong>Leggi il dettaglio come un preventivo</strong>
+          <p>Scorrendo in basso vedi quanti euro aggiunge o toglie ogni caratteristica rispetto a una casa media.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN VALUATOR STUDIO -->
+  <main class="container section" id="valutatore">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Caratteristiche della Proprietà</div>
+        <h2 class="section-title">Configura la Casa da Valutare</h2>
+        <p class="section-subtitle">
+          Ogni modifica aggiorna all'istante il valore stimato, la fascia di mercato consigliata e il dettaglio delle singole voci.
+        </p>
+      </div>
+    </div>
+
+    <div class="studio-grid">
+      <!-- LEFT: PROPERTY CONFIGURATOR FORM -->
+      <section class="card card-pad" aria-label="Caratteristiche dell'immobile">
+        <form id="valuationForm" autocomplete="off">
+
+          <!-- BLOCK 1: DIMENSIONI E STRUTTURA -->
+          <div class="form-group-block">
+            <div class="block-head">
+              <div class="block-title-wrap">
+                <span class="block-num">1</span>
+                <h3 class="block-title">Dimensioni e Stanze</h3>
+              </div>
+              <span class="block-hint">Ampiezza della proprietà e distribuzione interna</span>
+            </div>
+
+            <!-- Feature 1: area -->
+            <div class="area-control">
+              <div class="area-top">
+                <div>
+                  <label class="field-label" for="areaInput">Superficie Complessiva della Proprietà</label>
+                  <div class="field-sub">È l'elemento che pesa di più sul prezzo. Nell'archivio originale è espressa in piedi quadrati (da 1.650 a 16.200 piedi², cioè circa 153 – 1.505 m²).</div>
+                </div>
+                <div class="area-right-box">
+                  <div class="area-input-wrap">
+                    <input type="number" id="areaInput" name="area" min="500" max="25000" step="50" value="5000" class="tabular" required />
+                    <span class="area-unit">piedi²</span>
+                  </div>
+                  <span class="sqm-badge tabular" id="sqmBadge">≈ 465 m²</span>
+                </div>
+              </div>
+              <input type="range" id="areaSlider" min="1650" max="16200" step="50" value="5000" aria-label="Selettore superficie" />
+              <div class="range-scale tabular">
+                <span>1.650 (~153 m²)</span>
+                <span>4.600 (~427 m² tipica)</span>
+                <span>8.500 (~790 m²)</span>
+                <span>16.200 (~1.505 m²)</span>
+              </div>
+            </div>
+
+            <!-- Features 2, 3, 4: bedrooms, bathrooms, stories -->
+            <div class="counters-grid">
+              <!-- bedrooms -->
+              <div class="counter-box">
+                <div class="counter-head">
+                  <div>
+                    <label class="field-label" for="bedrooms">Camere da Letto</label>
+                    <div class="field-sub">Valori abituali: da 1 a 6</div>
+                  </div>
+                  <span class="counter-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 18v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5"></path>
+                      <path d="M4 11V7a2 2 0 0 1 2-2h5a2 2 0 0 1 2 2v4"></path>
+                      <path d="M2 15h20"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="step-btn" data-step="bedrooms" data-dir="-1" aria-label="Riduci camere">−</button>
+                  <input type="number" id="bedrooms" name="bedrooms" min="1" max="10" step="1" value="3" class="tabular" required />
+                  <button type="button" class="step-btn" data-step="bedrooms" data-dir="1" aria-label="Aumenta camere">+</button>
+                </div>
+              </div>
+
+              <!-- bathrooms -->
+              <div class="counter-box">
+                <div class="counter-head">
+                  <div>
+                    <label class="field-label" for="bathrooms">Bagni</label>
+                    <div class="field-sub">Valori abituali: da 1 a 4</div>
+                  </div>
+                  <span class="counter-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-3Z"></path>
+                      <path d="M6 12V6a2 2 0 0 1 2-2h1"></path>
+                      <path d="M7 19v2M17 19v2"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="step-btn" data-step="bathrooms" data-dir="-1" aria-label="Riduci bagni">−</button>
+                  <input type="number" id="bathrooms" name="bathrooms" min="1" max="8" step="1" value="2" class="tabular" required />
+                  <button type="button" class="step-btn" data-step="bathrooms" data-dir="1" aria-label="Aumenta bagni">+</button>
+                </div>
+              </div>
+
+              <!-- stories -->
+              <div class="counter-box">
+                <div class="counter-head">
+                  <div>
+                    <label class="field-label" for="stories">Piani dell'Edificio</label>
+                    <div class="field-sub">Valori abituali: da 1 a 4</div>
+                  </div>
+                  <span class="counter-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                      <path d="M4 9h16M4 15h16M10 3v18"></path>
+                    </svg>
+                  </span>
+                </div>
+                <div class="stepper">
+                  <button type="button" class="step-btn" data-step="stories" data-dir="-1" aria-label="Riduci piani">−</button>
+                  <input type="number" id="stories" name="stories" min="1" max="8" step="1" value="2" class="tabular" required />
+                  <button type="button" class="step-btn" data-step="stories" data-dir="1" aria-label="Aumenta piani">+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCK 2: PARCHEGGIO E ARREDAMENTO -->
+          <div class="form-group-block">
+            <div class="block-head">
+              <div class="block-title-wrap">
+                <span class="block-num">2</span>
+                <h3 class="block-title">Parcheggio e Arredamento</h3>
+              </div>
+              <span class="block-hint">Posti auto riservati e dotazione interna</span>
+            </div>
+
+            <div class="two-col-grid">
+              <!-- Feature 5: parking -->
+              <div class="segmented-wrap">
+                <label class="field-label">Posti Auto / Box Privati</label>
+                <div class="field-sub">Posti auto compresi nella proprietà (da 0 a 3)</div>
+                <input type="hidden" id="parking" name="parking" value="1" />
+                <div class="pill-group cols-4" data-choice-group="parking">
+                  <button type="button" class="choice-btn" data-value="0">0<small>Nessuno</small></button>
+                  <button type="button" class="choice-btn selected" data-value="1">1<small>Singolo</small></button>
+                  <button type="button" class="choice-btn" data-value="2">2<small>Doppio</small></button>
+                  <button type="button" class="choice-btn" data-value="3">3<small>Triplo</small></button>
+                </div>
+              </div>
+
+              <!-- Feature 6: furnishingstatus -->
+              <div class="segmented-wrap">
+                <label class="field-label">Stato dell'Arredamento</label>
+                <div class="field-sub">Una casa con arredi fissi già pronti spunta spesso ottime valutazioni</div>
+                <input type="hidden" id="furnishingstatus" name="furnishingstatus" value="1" />
+                <div class="pill-group cols-3" data-choice-group="furnishingstatus">
+                  <button type="button" class="choice-btn" data-value="0">Vuota<small>Da arredare</small></button>
+                  <button type="button" class="choice-btn selected" data-value="1">Parz. Arredata<small>Cucina / fissi</small></button>
+                  <button type="button" class="choice-btn" data-value="2">Arredata<small>Completa</small></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCK 3: SERVIZI, IMPIANTI E POSIZIONE -->
+          <div class="form-group-block">
+            <div class="block-head">
+              <div class="block-title-wrap">
+                <span class="block-num">3</span>
+                <h3 class="block-title">Posizione e Comfort della Casa</h3>
+              </div>
+              <span class="block-hint">Seleziona ciò che è presente: sotto ogni voce vedi il valore medio aggiunto</span>
+            </div>
+
+            <div class="amenities-grid">
+              <!-- mainroad -->
+              <label class="amenity-card checked" for="mainroad">
+                <input type="checkbox" id="mainroad" name="mainroad" checked />
+                <div class="amenity-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 19L8 5M20 19L16 5M12 6v2M12 11v2M12 16v3"></path>
+                  </svg>
+                </div>
+                <div class="amenity-info">
+                  <span class="amenity-name">Collegata a Strada Principale</span>
+                  <span class="amenity-impact tabular" data-unit-impact="mainroad"></span>
+                </div>
+                <span class="toggle-switch" aria-hidden="true"></span>
+              </label>
+
+              <!-- prefarea -->
+              <label class="amenity-card" for="prefarea">
+                <input type="checkbox" id="prefarea" name="prefarea" />
+                <div class="amenity-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"></path>
+                  </svg>
+                </div>
+                <div class="amenity-info">
+                  <span class="amenity-name">Quartiere / Zona di Pregio</span>
+                  <span class="amenity-impact tabular" data-unit-impact="prefarea"></span>
+                </div>
+                <span class="toggle-switch" aria-hidden="true"></span>
+              </label>
+
+              <!-- airconditioning -->
+              <label class="amenity-card checked" for="airconditioning">
+                <input type="checkbox" id="airconditioning" name="airconditioning" checked />
+                <div class="amenity-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07"></path>
+                  </svg>
+                </div>
+                <div class="amenity-info">
+                  <span class="amenity-name">Aria Condizionata</span>
+                  <span class="amenity-impact tabular" data-unit-impact="airconditioning"></span>
+                </div>
+                <span class="toggle-switch" aria-hidden="true"></span>
+              </label>
+
+              <!-- hotwaterheating -->
+              <label class="amenity-card" for="hotwaterheating">
+                <input type="checkbox" id="hotwaterheating" name="hotwaterheating" />
+                <div class="amenity-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"></path>
+                  </svg>
+                </div>
+                <div class="amenity-info">
+                  <span class="amenity-name">Impianto Acqua Calda Dedicato</span>
+                  <span class="amenity-impact tabular" data-unit-impact="hotwaterheating"></span>
+                </div>
+                <span class="toggle-switch" aria-hidden="true"></span>
+              </label>
+
+              <!-- guestroom -->
+              <label class="amenity-card" for="guestroom">
+                <input type="checkbox" id="guestroom" name="guestroom" />
+                <div class="amenity-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <div class="amenity-info">
+                  <span class="amenity-name">Stanza per gli Ospiti</span>
+                  <span class="amenity-impact tabular" data-unit-impact="guestroom"></span>
+                </div>
+                <span class="toggle-switch" aria-hidden="true"></span>
+              </label>
+
+              <!-- basement -->
+              <label class="amenity-card" for="basement">
+                <input type="checkbox" id="basement" name="basement" />
+                <div class="amenity-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10h18v10H3z"></path>
+                    <path d="M3 10l9-6 9 6"></path>
+                    <path d="M8 14h8M8 17h5"></path>
+                  </svg>
+                </div>
+                <div class="amenity-info">
+                  <span class="amenity-name">Taverna / Seminterrato</span>
+                  <span class="amenity-impact tabular" data-unit-impact="basement"></span>
+                </div>
+                <span class="toggle-switch" aria-hidden="true"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- MODEL SELECTOR BAR (PLAIN LANGUAGE) -->
+          <div class="model-bar">
+            <div class="model-bar-top">
+              <label for="modelSelector">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0-4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+                Impostazione avanzata — Metodo di calcolo:
+              </label>
+              <select id="modelSelector" class="model-select">
+                <option value="ElasticNet" selected>ElasticNet (Predefinito — scelto nei test preliminari)</option>
+                <option value="Ridge">Ridge (Equilibrato — risultato quasi identico)</option>
+                <option value="Lasso">Lasso (Selettivo — risultato molto simile)</option>
+                <option value="LinearRegression">Regressione Lineare Classica (Metodo base)</option>
+              </select>
+            </div>
+            <div class="model-bar-note">
+              Puoi lasciare tranquillamente l'impostazione predefinita: tutti e 4 i metodi statistici forniscono stime molto vicine tra loro (differenze medie inferiori all'1%).
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- RIGHT: STICKY LIVE VALUATION DOSSIER -->
+      <aside class="dossier-sticky" aria-live="polite">
+        <div class="valuation-card">
+          <div class="val-header">
+            <div class="val-badge-row">
+              <span class="segment-badge" id="segmentBadge">Fascia Medio-Alta</span>
+              <span class="model-pill" id="activeModelPill">Metodo: ElasticNet</span>
+            </div>
+            <div class="val-label">Valore Stimato dell'Immobile</div>
+            <div class="val-price tabular" id="estimatedPrice">€ 5.808.535</div>
+            <div class="val-subline tabular">
+              <span id="pricePerUnit">≈ € 12.502 / m²</span>
+              <span id="vsMarketAvg">+21,9% rispetto alla casa media</span>
+            </div>
+          </div>
+
+          <div class="val-body">
+            <!-- Extrapolation warning when inputs exceed historical range -->
+            <div class="extrapolation-alert" id="extrapolationAlert">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:1px;">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span id="extrapolationText"></span>
+            </div>
+
+            <!-- Realistic Market Range Box -->
+            <div class="range-box">
+              <div class="range-box-title">
+                <span>Fascia di Prezzo Consigliata</span>
+                <span class="tabular" id="maeLabel">oscillazione ± € 700.167</span>
+              </div>
+              <div class="range-values tabular">
+                <div class="range-col">
+                  <strong id="rangeLow">€ 5.108.368</strong>
+                  <span>Valore prudente</span>
+                </div>
+                <div class="range-sep"></div>
+                <div class="range-col right">
+                  <strong id="rangeHigh">€ 6.508.702</strong>
+                  <span>Valore massimo atteso</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plain-language advice tailored to the price bracket -->
+            <div class="segment-advice" id="segmentAdvice"></div>
+
+            <!-- Market Positioning Gauge -->
+            <div class="gauge-block">
+              <div class="gauge-head">
+                <span>Confronto con le 545 case vendute</span>
+                <span class="tabular" id="percentileLabel">Tra il 25% più caro</span>
+              </div>
+              <div class="gauge-track">
+                <div class="gauge-marker" id="gaugeMarker" style="left: 40%;"></div>
+              </div>
+              <div class="gauge-ticks tabular">
+                <span>Min € 1,75M</span>
+                <span>Metà case € 4,34M</span>
+                <span>Max € 13,3M</span>
+              </div>
+            </div>
+
+            <!-- Property Summary Chips -->
+            <div class="summary-chips" id="summaryChips"></div>
+
+            <!-- Actions -->
+            <div class="dossier-actions">
+              <button type="button" class="btn btn-primary btn-full" id="btnSaveValuation">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                  <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                Salva Casa per Confrontarla
+              </button>
+              <button type="button" class="btn btn-outline" id="btnPrintDossier">
+                Stampa Scheda
+              </button>
+              <button type="button" class="btn btn-outline" id="btnCopySummary">
+                Copia Testo
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- UPGRADE ADVISOR CARD -->
+        <div class="advisor-card">
+          <div class="advisor-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--gold-dark)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+            Cosa Aumenterebbe di Più il Valore?
+          </div>
+          <p class="advisor-sub">Simula con un clic le migliorie o i comfort assenti che farebbero salire maggiormente la valutazione:</p>
+          <div class="advisor-list" id="advisorList"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- FEATURE CONTRIBUTION BREAKDOWN + MODEL RELIABILITY -->
+  <section class="container section" id="analisi">
+    <div class="analytics-grid">
+      <!-- Feature Breakdown -->
+      <div class="card card-pad">
+        <div class="section-header" style="margin-bottom: 14px;">
+          <div>
+            <div class="section-kicker">Preventivo Trasparente Voce per Voce</div>
+            <h2 class="section-title" style="font-size: 1.75rem;">Perché la Casa Vale Questa Cifra?</h2>
+            <p class="section-subtitle">
+              Partiamo dal valore di una <strong>casa media</strong> e sommiamo (in verde) le caratteristiche migliori della media o sottraiamo (in rosso) quelle assenti o più piccole della media.
+            </p>
+          </div>
+        </div>
+
+        <div class="legend-pills">
+          <span><span class="legend-dot" style="background: var(--green);"></span>Aumenta il valore rispetto alla media</span>
+          <span><span class="legend-dot" style="background: var(--red);"></span>Riduce il valore rispetto alla media</span>
+        </div>
+
+        <div class="base-summary-box tabular">
+          <span>Punto di partenza: valore di una casa media</span>
+          <strong id="interceptDisplay">€ 4.777.635</strong>
+        </div>
+
+        <div class="breakdown-list" id="breakdownList"></div>
+
+        <div class="total-summary-box tabular">
+          <span>Somma finale (Casa media + caratteristiche scelte)</span>
+          <strong id="totalBreakdownDisplay">€ 5.808.535</strong>
+        </div>
+      </div>
+
+      <!-- Model Reliability & Comparison -->
+      <div class="card card-pad" id="modelli">
+        <div class="section-header" style="margin-bottom: 14px;">
+          <div>
+            <div class="section-kicker">Affidabilità e Trasparenza</div>
+            <h2 class="section-title" style="font-size: 1.75rem;">Confronto tra 4 Metodi di Calcolo</h2>
+            <p class="section-subtitle">
+              Abbiamo messo alla prova quattro diversi metodi statistici: tutti forniscono cifre molto vicine per questa casa.
+            </p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metodo</th>
+                <th>Stima per questa casa</th>
+                <th>Scarto medio</th>
+                <th>Precisione</th>
+              </tr>
+            </thead>
+            <tbody id="modelsTableBody" class="tabular"></tbody>
+          </table>
+        </div>
+
+        <div class="plain-info-box">
+          <strong>Cosa significa per chi compra o vende casa?</strong>
+          Tra i 4 metodi analizzati le differenze di errore sono <strong>inferiori all'1%</strong>: non esiste una formula "miracolosa" nettamente superiore alle altre, ma il fatto che tutte e quattro arrivino quasi allo stesso prezzo conferma che la stima è solida e coerente. Usiamo <em>ElasticNet</em> come impostazione predefinita perché nei test preliminari ha ottenuto il margine d'errore medio leggermente più contenuto.
+        </div>
+
+        <details class="tech-details">
+          <summary>Dettagli tecnici per addetti ai lavori (Data Science)</summary>
+          <p>
+            Il calcolo replica esattamente la pipeline addestrata nel notebook su 436 immobili di training (con verifica finale separata su 109 immobili di test):
+            codifica <code>OneHotEncoder(drop='first')</code> sullo stato dell'arredamento, standardizzazione <code>StandardScaler</code> e modelli lineari confrontati in <strong>5-Fold Cross-Validation con mescolamento</strong>.
+            Sulle case oltre i 6M € i residui mostrano una sottostima media di ~693k € dovuta a fattori di pregio non presenti nelle 12 variabili del dataset.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAVED VALUATIONS HISTORY -->
+  <section class="container section" id="storico">
+    <div class="section-header">
+      <div>
+        <div class="section-kicker">Confronta Più Soluzioni</div>
+        <h2 class="section-title">Case Salvate</h2>
+        <p class="section-subtitle">
+          Salva diverse configurazioni o ipotesi di ristrutturazione per metterle a confronto fianco a fianco.
+        </p>
+      </div>
+      <button type="button" class="btn btn-ghost" id="btnClearHistory" style="display:none;">Svuota Elenco</button>
+    </div>
+
+    <div class="card card-pad">
+      <div id="savedContainer"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <strong>Aurelia Immobiliare</strong>
+        <span>Calcolatore Trasparente del Valore Immobiliare</span>
+      </div>
+      <p class="footer-note">
+        Tutte le stime vengono eseguite istantaneamente sul tuo dispositivo, senza inviare dati a server esterni, sulla base di 545 compravendite residenziali reali.
+        Per compravendite reali — in particolare su immobili di pregio oltre i 6 milioni € — si consiglia di affiancare sempre il sopralluogo di un professionista.
+      </p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =========================================================================
+       PARAMETRI ESATTI DEL MODELLO ADDESTRATO NEL NOTEBOOK JUPYTER
+       Dataset: housing.csv (545 compravendite, 436 train / 109 test, RANDOM_SEED = 0)
+       ========================================================================= */
+
+    const SQFT_TO_SQM = 0.092903;
+
+    const MODEL_DATA = {
+      features: [
+        'area',
+        'bedrooms',
+        'bathrooms',
+        'stories',
+        'parking',
+        'mainroad',
+        'guestroom',
+        'basement',
+        'hotwaterheating',
+        'airconditioning',
+        'prefarea',
+        'furnishingstatus_1',
+        'furnishingstatus_2'
+      ],
+      scaler_mean: [
+        5151.600917431193,
+        2.9610091743119265,
+        1.2798165137614679,
+        1.8142201834862386,
+        0.7155963302752294,
+        0.8646788990825688,
+        0.17660550458715596,
+        0.32798165137614677,
+        0.0389908256880734,
+        0.32339449541284404,
+        0.24541284403669725,
+        0.24311926605504589,
+        0.41284403669724773
+      ],
+      scaler_scale: [
+        2136.8033617504793,
+        0.7424500044381063,
+        0.48807425674201277,
+        0.8725579748126429,
+        0.8735852848433231,
+        0.3420662224831993,
+        0.38133449927415686,
+        0.46947810144534163,
+        0.19357309007255027,
+        0.46777184155260565,
+        0.43033170928775044,
+        0.4289665354405896,
+        0.4923452427522479
+      ],
+      dataset: {
+        n_samples: 545,
+        price_min: 1750000,
+        price_p25: 3430000,
+        price_median: 4340000,
+        price_mean: 4766729.247706422,
+        price_p75: 5740000,
+        price_p90: 7350000,
+        price_max: 13300000,
+        ranges: {
+          area: [1650, 16200],
+          bedrooms: [1, 6],
+          bathrooms: [1, 4],
+          stories: [1, 4],
+          parking: [0, 3],
+          furnishingstatus: [0, 2]
+        }
+      },
+      models: {
+        ElasticNet: {
+          label: 'ElasticNet',
+          chosenInCV: true,
+          intercept: 4777635.183486238,
+          coef: [
+            503238.8599942169,
+            116904.456836555,
+            457965.9759052942,
+            352588.4131790338,
+            197383.32791589515,
+            154453.78027839633,
+            156375.68153092565,
+            143760.96921632325,
+            211117.15977368987,
+            386111.81407420605,
+            287637.09254535864,
+            193069.48639191745,
+            166447.76908477148
+          ],
+          test_rmse: 974305.5855139747,
+          test_r2: 0.6705655429049446,
+          test_mae: 700167.0611672907
+        },
+        Ridge: {
+          label: 'Ridge',
+          chosenInCV: false,
+          intercept: 4777635.183486238,
+          coef: [
+            508013.98630500835,
+            113887.78672545856,
+            461709.94464417367,
+            355779.1930939371,
+            196570.70168437465,
+            154140.11115259313,
+            156176.6113999145,
+            144783.04063834003,
+            214078.21341704085,
+            388982.2940409289,
+            289132.2144032123,
+            195227.56288653644,
+            169285.7261463852
+          ],
+          test_rmse: 975696.6613821764,
+          test_r2: 0.6696241637747417,
+          test_mae: 701798.5205751564
+        },
+        Lasso: {
+          label: 'Lasso',
+          chosenInCV: false,
+          intercept: 4777635.183486238,
+          coef: [
+            540808.6531711422,
+            90651.61103092277,
+            486597.1919651038,
+            378244.98182648746,
+            189392.1422474938,
+            150860.3347404689,
+            153620.10366310127,
+            152461.94003695235,
+            234384.9231974271,
+            407606.0380132012,
+            298282.0185357733,
+            210958.09514005735,
+            189613.13052384826
+          ],
+          test_rmse: 988172.4391815811,
+          test_r2: 0.6611214256069557,
+          test_mae: 716231.1180874972
+        },
+        LinearRegression: {
+          label: 'Regressione Lineare',
+          chosenInCV: false,
+          intercept: 4777635.183486238,
+          coef: [
+            540808.6533986389,
+            90651.61109262821,
+            486597.1921062573,
+            378244.98240322334,
+            189392.14241127635,
+            150860.33525033985,
+            153620.10402685287,
+            152461.94057464346,
+            234384.92420610497,
+            407606.0385518797,
+            298282.0189336223,
+            210958.09641986055,
+            189613.13208102965
+          ],
+          test_rmse: 988172.439923625,
+          test_r2: 0.6611214250980106,
+          test_mae: 716231.1189748785
+        }
+      }
+    };
+
+    const eurFmt = new Intl.NumberFormat('it-IT', {
+      style: 'currency',
+      currency: 'EUR',
+      maximumFractionDigits: 0
+    });
+    const numFmt = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 0 });
+
+    function toSqm(sqft) {
+      return Math.round((Number(sqft) || 0) * SQFT_TO_SQM);
+    }
+
+    const FEATURE_META = {
+      area: {
+        label: 'Superficie della casa',
+        fmt: v => `${numFmt.format(v)} piedi² (~${numFmt.format(toSqm(v))} m²)`
+      },
+      bedrooms: { label: 'Camere da letto', fmt: v => `${v} ${v === 1 ? 'camera' : 'camere'}` },
+      bathrooms: { label: 'Numero di bagni', fmt: v => `${v} ${v === 1 ? 'bagno' : 'bagni'}` },
+      stories: { label: 'Piani dell\'edificio', fmt: v => `${v} ${v === 1 ? 'piano' : 'piani'}` },
+      mainroad: { label: 'Strada principale', fmt: v => v ? 'Collegata' : 'Interna / secondaria' },
+      guestroom: { label: 'Stanza per ospiti', fmt: v => v ? 'Presente' : 'Non presente' },
+      basement: { label: 'Taverna / seminterrato', fmt: v => v ? 'Presente' : 'Non presente' },
+      hotwaterheating: { label: 'Impianto acqua calda', fmt: v => v ? 'Presente' : 'Standard' },
+      airconditioning: { label: 'Aria condizionata', fmt: v => v ? 'Presente' : 'Non presente' },
+      parking: { label: 'Posti auto privati', fmt: v => v === 0 ? 'Nessun posto auto' : `${v} ${v === 1 ? 'posto auto' : 'posti auto'}` },
+      prefarea: { label: 'Quartiere di pregio', fmt: v => v ? 'Sì, zona ambita' : 'Zona ordinaria' },
+      furnishingstatus: {
+        label: 'Stato arredamento',
+        fmt: v => (['Vuota (da arredare)', 'Parzialmente arredata', 'Già arredata'][v] ?? `Opzione ${v}`)
+      }
+    };
+
+    const PRESETS = {
+      compact: {
+        area: 3600, bedrooms: 2, bathrooms: 1, stories: 1, parking: 0, furnishingstatus: 0,
+        mainroad: 1, guestroom: 0, basement: 0, hotwaterheating: 0, airconditioning: 0, prefarea: 0
+      },
+      family: {
+        area: 5000, bedrooms: 3, bathrooms: 2, stories: 2, parking: 1, furnishingstatus: 1,
+        mainroad: 1, guestroom: 0, basement: 0, hotwaterheating: 0, airconditioning: 1, prefarea: 0
+      },
+      prestige: {
+        area: 7420, bedrooms: 4, bathrooms: 2, stories: 3, parking: 2, furnishingstatus: 1,
+        mainroad: 1, guestroom: 0, basement: 0, hotwaterheating: 0, airconditioning: 1, prefarea: 1
+      },
+      luxury: {
+        area: 9960, bedrooms: 4, bathrooms: 4, stories: 4, parking: 3, furnishingstatus: 1,
+        mainroad: 1, guestroom: 1, basement: 1, hotwaterheating: 1, airconditioning: 1, prefarea: 1
+      },
+      average: {
+        area: 5150, bedrooms: 3, bathrooms: 1, stories: 2, parking: 1, furnishingstatus: 1,
+        mainroad: 1, guestroom: 0, basement: 0, hotwaterheating: 0, airconditioning: 0, prefarea: 0
+      }
+    };
+
+    const BOOLEAN_FIELDS = ['mainroad', 'guestroom', 'basement', 'hotwaterheating', 'airconditioning', 'prefarea'];
+    const STORAGE_KEY = 'aurelia_saved_valuations_v1';
+
+    /* ============ MOTORE DI STIMA ============ */
+    function encodeInput(input) {
+      const fs = Number(input.furnishingstatus) || 0;
+      return {
+        area: Number(input.area) || 0,
+        bedrooms: Number(input.bedrooms) || 0,
+        bathrooms: Number(input.bathrooms) || 0,
+        stories: Number(input.stories) || 0,
+        parking: Number(input.parking) || 0,
+        mainroad: Number(input.mainroad) || 0,
+        guestroom: Number(input.guestroom) || 0,
+        basement: Number(input.basement) || 0,
+        hotwaterheating: Number(input.hotwaterheating) || 0,
+        airconditioning: Number(input.airconditioning) || 0,
+        prefarea: Number(input.prefarea) || 0,
+        furnishingstatus_1: fs === 1 ? 1 : 0,
+        furnishingstatus_2: fs === 2 ? 1 : 0
+      };
+    }
+
+    function predictProperty(modelKey, input) {
+      const model = MODEL_DATA.models[modelKey];
+      const encoded = encodeInput(input);
+      let prediction = model.intercept;
+      const contributions = [];
+      let furnDelta = 0;
+
+      for (let i = 0; i < MODEL_DATA.features.length; i++) {
+        const key = MODEL_DATA.features[i];
+        const rawVal = encoded[key];
+        const mean = MODEL_DATA.scaler_mean[i];
+        const scale = MODEL_DATA.scaler_scale[i];
+        const z = (rawVal - mean) / scale;
+        const delta = model.coef[i] * z;
+        prediction += delta;
+
+        if (key === 'furnishingstatus_1' || key === 'furnishingstatus_2') {
+          furnDelta += delta;
+        } else {
+          contributions.push({
+            key,
+            label: FEATURE_META[key].label,
+            value: rawVal,
+            formattedValue: FEATURE_META[key].fmt(rawVal),
+            z,
+            coef: model.coef[i],
+            delta
+          });
+        }
+      }
+
+      const fsRaw = Number(input.furnishingstatus) || 0;
+      contributions.push({
+        key: 'furnishingstatus',
+        label: FEATURE_META.furnishingstatus.label,
+        value: fsRaw,
+        formattedValue: FEATURE_META.furnishingstatus.fmt(fsRaw),
+        delta: furnDelta
+      });
+
+      return {
+        modelKey,
+        model,
+        intercept: model.intercept,
+        prediction,
+        contributions
+      };
+    }
+
+    /* ============ STATO DEL MODULO ============ */
+    function getFormState() {
+      const state = {
+        area: Math.max(100, Number(document.getElementById('areaInput').value) || 0),
+        bedrooms: Math.max(0, Number(document.getElementById('bedrooms').value) || 0),
+        bathrooms: Math.max(0, Number(document.getElementById('bathrooms').value) || 0),
+        stories: Math.max(0, Number(document.getElementById('stories').value) || 0),
+        parking: Number(document.getElementById('parking').value) || 0,
+        furnishingstatus: Number(document.getElementById('furnishingstatus').value) || 0
+      };
+      BOOLEAN_FIELDS.forEach(id => {
+        state[id] = document.getElementById(id).checked ? 1 : 0;
+      });
+      return state;
+    }
+
+    function applyStateToForm(state) {
+      document.getElementById('areaInput').value = state.area;
+      document.getElementById('areaSlider').value = Math.min(16200, Math.max(1650, state.area));
+      document.getElementById('bedrooms').value = state.bedrooms;
+      document.getElementById('bathrooms').value = state.bathrooms;
+      document.getElementById('stories').value = state.stories;
+
+      setChoiceValue('parking', state.parking);
+      setChoiceValue('furnishingstatus', state.furnishingstatus);
+
+      BOOLEAN_FIELDS.forEach(id => {
+        const cb = document.getElementById(id);
+        cb.checked = Boolean(state[id]);
+        cb.closest('.amenity-card').classList.toggle('checked', cb.checked);
+      });
+
+      updateAll();
+    }
+
+    function setChoiceValue(groupName, value) {
+      document.getElementById(groupName).value = value;
+      const group = document.querySelector(`[data-choice-group="${groupName}"]`);
+      if (!group) return;
+      group.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.classList.toggle('selected', Number(btn.dataset.value) === Number(value));
+      });
+    }
+
+    /* ============ AGGIORNAMENTO INTERFACCIA ============ */
+    function formatSignedEur(val) {
+      const sign = val >= 0 ? '+' : '−';
+      return `${sign} ${eurFmt.format(Math.abs(val))}`;
+    }
+
+    function getMarketSegment(price) {
+      const d = MODEL_DATA.dataset;
+      if (price >= d.price_p90) return { label: 'Fascia Lusso • Top 10%', pctLabel: 'Nel 10% più esclusivo' };
+      if (price >= d.price_p75) return { label: 'Fascia Prestigio', pctLabel: 'Nel 25% più caro' };
+      if (price >= d.price_median) return { label: 'Fascia Medio-Alta', pctLabel: 'Sopra la metà del mercato' };
+      if (price >= d.price_p25) return { label: 'Fascia Media', pctLabel: 'In linea col mercato' };
+      return { label: 'Fascia Accessibile', pctLabel: 'Nel 25% più economico' };
+    }
+
+    function checkExtrapolation(state) {
+      const warnings = [];
+      const r = MODEL_DATA.dataset.ranges;
+      if (state.area < r.area[0] || state.area > r.area[1]) {
+        warnings.push(`superficie di ${numFmt.format(state.area)} piedi² (le case analizzate vanno da ${numFmt.format(r.area[0])} a ${numFmt.format(r.area[1])})`);
+      }
+      if (state.bedrooms < r.bedrooms[0] || state.bedrooms > r.bedrooms[1]) {
+        warnings.push(`${state.bedrooms} camere (nelle case analizzate sono da 1 a 6)`);
+      }
+      if (state.bathrooms < r.bathrooms[0] || state.bathrooms > r.bathrooms[1]) {
+        warnings.push(`${state.bathrooms} bagni (nelle case analizzate sono da 1 a 4)`);
+      }
+      if (state.stories < r.stories[0] || state.stories > r.stories[1]) {
+        warnings.push(`${state.stories} piani (nelle case analizzate sono da 1 a 4)`);
+      }
+      return warnings;
+    }
+
+    function renderAmenityUnitImpacts(modelKey) {
+      const model = MODEL_DATA.models[modelKey];
+      BOOLEAN_FIELDS.forEach(feat => {
+        const idx = MODEL_DATA.features.indexOf(feat);
+        const unitGain = model.coef[idx] / MODEL_DATA.scaler_scale[idx];
+        const el = document.querySelector(`[data-unit-impact="${feat}"]`);
+        if (el) {
+          el.textContent = `Aggiunge circa + ${eurFmt.format(unitGain)}`;
+        }
+      });
+    }
+
+    function renderBreakdown(result) {
+      document.getElementById('interceptDisplay').textContent = eurFmt.format(result.intercept);
+      document.getElementById('totalBreakdownDisplay').textContent = eurFmt.format(result.prediction);
+
+      const sorted = [...result.contributions].sort((a, b) => Math.abs(b.delta) - Math.abs(a.delta));
+      const maxAbs = Math.max(...sorted.map(c => Math.abs(c.delta)), 1);
+
+      const container = document.getElementById('breakdownList');
+      container.innerHTML = sorted.map(item => {
+        const pct = Math.min(48, (Math.abs(item.delta) / maxAbs) * 48);
+        const cls = item.delta > 500 ? 'pos' : item.delta < -500 ? 'neg' : 'neutral';
+        return `
+          <div class="breakdown-row">
+            <div class="bd-label">
+              <strong>${item.label}</strong>
+              <span>${item.formattedValue}</span>
+            </div>
+            <div class="bd-bar-track">
+              <div class="bd-bar-center"></div>
+              <div class="bd-bar-fill ${item.delta >= 0 ? 'pos' : 'neg'}" style="width: ${pct.toFixed(1)}%;"></div>
+            </div>
+            <div class="bd-val tabular ${cls}">${formatSignedEur(item.delta)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderModelsTable(state, activeModelKey) {
+      const tbody = document.getElementById('modelsTableBody');
+      const keys = ['ElasticNet', 'Ridge', 'Lasso', 'LinearRegression'];
+      tbody.innerHTML = keys.map(k => {
+        const res = predictProperty(k, state);
+        const isActive = k === activeModelKey;
+        const r2Pct = (res.model.test_r2 * 100).toFixed(1).replace('.', ',') + '%';
+        return `
+          <tr class="${isActive ? 'active-model-row' : ''}">
+            <td>
+              <strong>${res.model.label}</strong>
+              ${res.model.chosenInCV ? '<span class="best-tag">Scelto</span>' : ''}
+            </td>
+            <td><strong>${eurFmt.format(res.prediction)}</strong></td>
+            <td>± ${eurFmt.format(res.model.test_mae)}</td>
+            <td>${r2Pct}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderUpgradeAdvisor(state, modelKey) {
+      const basePrice = predictProperty(modelKey, state).prediction;
+      const candidates = [];
+
+      const addCandidate = (title, field, nextVal) => {
+        if (state[field] === nextVal) return;
+        const nextState = { ...state, [field]: nextVal };
+        const gain = predictProperty(modelKey, nextState).prediction - basePrice;
+        if (gain > 1000) {
+          candidates.push({ title, field, nextVal, gain });
+        }
+      };
+
+      if (!state.airconditioning) addCandidate('Aggiungi Aria Condizionata', 'airconditioning', 1);
+      if (!state.hotwaterheating) addCandidate('Installa Impianto Acqua Calda', 'hotwaterheating', 1);
+      if (!state.prefarea) addCandidate('Posizione in Quartiere di Pregio', 'prefarea', 1);
+      if (!state.guestroom) addCandidate('Ricava una Stanza per gli Ospiti', 'guestroom', 1);
+      if (!state.basement) addCandidate('Includi Taverna / Seminterrato', 'basement', 1);
+      if (!state.mainroad) addCandidate('Collegamento a Strada Principale', 'mainroad', 1);
+      if (state.parking < 3) addCandidate(`Aggiungi 1 Posto Auto (totale ${state.parking + 1})`, 'parking', state.parking + 1);
+      if (state.furnishingstatus !== 1) {
+        addCandidate('Consegna Casa Parzialmente Arredata', 'furnishingstatus', 1);
+      }
+      if (state.furnishingstatus === 0) {
+        addCandidate('Consegna Casa Già Arredata', 'furnishingstatus', 2);
+      }
+
+      candidates.sort((a, b) => b.gain - a.gain);
+      const top3 = candidates.slice(0, 3);
+      const list = document.getElementById('advisorList');
+
+      if (top3.length === 0) {
+        list.innerHTML = `
+          <div class="advisor-item">
+            <div>
+              <strong>Casa già completa di tutte le dotazioni!</strong>
+              <span>Tutti i principali comfort risultano già attivi.</span>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = top3.map(c => `
+        <div class="advisor-item">
+          <div>
+            <strong>${c.title}</strong>
+            <span class="tabular">+ ${eurFmt.format(c.gain)} sul valore stimato</span>
+          </div>
+          <button type="button" class="advisor-apply" data-upgrade-field="${c.field}" data-upgrade-val="${c.nextVal}">
+            Prova
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderSegmentAdvice(price) {
+      const adviceEl = document.getElementById('segmentAdvice');
+      if (price >= 6000000) {
+        adviceEl.className = 'segment-advice luxury-note';
+        adviceEl.innerHTML =
+          '<strong>Nota pratica per immobili di fascia alta (&gt; 6 milioni €):</strong> sulle proprietà di lusso le vendite reali superano spesso la stima automatica (in media di circa 690 mila €), perché incidono finiture su misura, giardino, vista o architettura non presenti in questa scheda.';
+      } else if (price < 3500000) {
+        adviceEl.className = 'segment-advice';
+        adviceEl.innerHTML =
+          '<strong>Fascia economica ben rappresentata:</strong> su immobili sotto i 3,5 milioni € il calcolatore è piuttosto prudente (scarto medio intorno a 570 mila €), ma può sovrastimare leggermente case da ristrutturare.';
+      } else {
+        adviceEl.className = 'segment-advice';
+        adviceEl.innerHTML =
+          '<strong>Fascia centrale più affidabile:</strong> tra 3,5 e 6 milioni € si concentra la maggior parte delle vendite reali analizzate; qui la stima automatica offre il massimo equilibrio.';
+      }
+    }
+
+    function updateAll() {
+      const state = getFormState();
+      const modelKey = document.getElementById('modelSelector').value;
+      const result = predictProperty(modelKey, state);
+      const price = result.prediction;
+      const mae = result.model.test_mae;
+
+      const sqm = Math.max(1, toSqm(state.area));
+      document.getElementById('sqmBadge').textContent = `≈ ${numFmt.format(sqm)} m²`;
+
+      // Valore principale
+      document.getElementById('estimatedPrice').textContent = eurFmt.format(price);
+      document.getElementById('activeModelPill').textContent = `Metodo: ${result.model.label}`;
+
+      const eurPerSqm = price / sqm;
+      document.getElementById('pricePerUnit').textContent = `≈ ${eurFmt.format(eurPerSqm)} / m²`;
+
+      const vsAvgPct = ((price - MODEL_DATA.dataset.price_mean) / MODEL_DATA.dataset.price_mean) * 100;
+      const avgSign = vsAvgPct >= 0 ? '+' : '';
+      document.getElementById('vsMarketAvg').textContent = `${avgSign}${vsAvgPct.toFixed(1).replace('.', ',')}% rispetto alla media`;
+
+      // Fascia e forchetta
+      const seg = getMarketSegment(price);
+      document.getElementById('segmentBadge').textContent = seg.label;
+      document.getElementById('percentileLabel').textContent = seg.pctLabel;
+
+      const low = Math.max(0, price - mae);
+      const high = price + mae;
+      document.getElementById('maeLabel').textContent = `margine ± ${eurFmt.format(mae)}`;
+      document.getElementById('rangeLow').textContent = eurFmt.format(low);
+      document.getElementById('rangeHigh').textContent = eurFmt.format(high);
+
+      renderSegmentAdvice(price);
+
+      // Posizionamento grafico
+      const minP = MODEL_DATA.dataset.price_min;
+      const maxP = MODEL_DATA.dataset.price_max;
+      const gaugePct = Math.max(2, Math.min(98, ((price - minP) / (maxP - minP)) * 100));
+      document.getElementById('gaugeMarker').style.left = `${gaugePct.toFixed(1)}%`;
+
+      // Avviso per misure insolite
+      const warnings = checkExtrapolation(state);
+      const alertEl = document.getElementById('extrapolationAlert');
+      if (warnings.length > 0) {
+        document.getElementById('extrapolationText').textContent =
+          `Attenzione: hai inserito misure insolite rispetto alle case analizzate (${warnings.join('; ')}). Per immobili così particolari considera la cifra solo come indicativa.`;
+        alertEl.classList.add('visible');
+      } else {
+        alertEl.classList.remove('visible');
+      }
+
+      // Riepilogo in pillole
+      const chips = [
+        `~${numFmt.format(sqm)} m²`,
+        `${state.bedrooms} ${state.bedrooms === 1 ? 'camera' : 'camere'}`,
+        `${state.bathrooms} ${state.bathrooms === 1 ? 'bagno' : 'bagni'}`,
+        `${state.stories} ${state.stories === 1 ? 'piano' : 'piani'}`,
+        `${state.parking} auto`,
+        FEATURE_META.furnishingstatus.fmt(state.furnishingstatus)
+      ];
+      const highlightFlags = [];
+      if (state.prefarea) highlightFlags.push('Zona di Pregio');
+      if (state.airconditioning) highlightFlags.push('Aria Condizionata');
+      if (state.hotwaterheating) highlightFlags.push('Acqua Calda');
+      if (state.guestroom) highlightFlags.push('Stanza Ospiti');
+      if (state.basement) highlightFlags.push('Taverna');
+      if (state.mainroad) highlightFlags.push('Strada Principale');
+
+      document.getElementById('summaryChips').innerHTML =
+        chips.map(c => `<span class="chip">${c}</span>`).join('') +
+        highlightFlags.map(c => `<span class="chip highlight">${c}</span>`).join('');
+
+      renderAmenityUnitImpacts(modelKey);
+      renderBreakdown(result);
+      renderModelsTable(state, modelKey);
+      renderUpgradeAdvisor(state, modelKey);
+    }
+
+    /* ============ STORICO CASE SALVATE ============ */
+    function loadSaved() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    }
+
+    function saveList(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch {
+        // ignore quota errors
+      }
+    }
+
+    function renderSaved() {
+      const items = loadSaved();
+      const container = document.getElementById('savedContainer');
+      const clearBtn = document.getElementById('btnClearHistory');
+      clearBtn.style.display = items.length > 0 ? 'inline-flex' : 'none';
+
+      if (items.length === 0) {
+        container.innerHTML = `
+          <div class="saved-empty">
+            Non hai ancora salvato nessuna casa. Clicca su <strong>"Salva Casa per Confrontarla"</strong> nella scheda a destra per confrontare più soluzioni.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = `
+        <div class="saved-grid">
+          ${items.map((item, idx) => {
+            const s = item.state;
+            const perks = BOOLEAN_FIELDS.filter(f => s[f]).map(f => FEATURE_META[f].label);
+            const mLabel = MODEL_DATA.models[item.modelKey]?.label || item.modelKey;
+            return `
+              <div class="saved-card">
+                <div class="saved-card-head">
+                  <div>
+                    <div class="saved-price tabular">${eurFmt.format(item.price)}</div>
+                    <div class="saved-date">${item.timestamp} • ${mLabel}</div>
+                  </div>
+                  <span class="preset-tag">${getMarketSegment(item.price).label.split('•')[0].trim()}</span>
+                </div>
+                <div class="saved-specs">
+                  <strong>~${numFmt.format(toSqm(s.area))} m² (${numFmt.format(s.area)} piedi²)</strong> • ${s.bedrooms} camere • ${s.bathrooms} bagni • ${s.stories} piani • ${s.parking} auto • ${FEATURE_META.furnishingstatus.fmt(s.furnishingstatus)}
+                  ${perks.length ? `<br /><span style="color: var(--muted);">Comfort: ${perks.join(', ')}</span>` : ''}
+                </div>
+                <div class="saved-actions">
+                  <button type="button" class="btn btn-outline" data-load-saved="${idx}">Riapri Scheda</button>
+                  <button type="button" class="btn btn-ghost" data-del-saved="${idx}" style="color: var(--red);">Rimuovi</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    /* ============ EVENTI ============ */
+    function initEvents() {
+      const areaInput = document.getElementById('areaInput');
+      const areaSlider = document.getElementById('areaSlider');
+
+      areaSlider.addEventListener('input', () => {
+        areaInput.value = areaSlider.value;
+        clearPresetActive();
+        updateAll();
+      });
+
+      areaInput.addEventListener('input', () => {
+        const val = Number(areaInput.value) || 1650;
+        areaSlider.value = Math.min(16200, Math.max(1650, val));
+        clearPresetActive();
+        updateAll();
+      });
+
+      ['bedrooms', 'bathrooms', 'stories'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          clearPresetActive();
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('.step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const input = document.getElementById(btn.dataset.step);
+          const dir = Number(btn.dataset.dir);
+          const min = Number(input.min) || 0;
+          const max = Number(input.max) || 20;
+          const next = Math.min(max, Math.max(min, (Number(input.value) || 0) + dir));
+          input.value = next;
+          clearPresetActive();
+          updateAll();
+        });
+      });
+
+      document.querySelectorAll('[data-choice-group]').forEach(group => {
+        const name = group.dataset.choiceGroup;
+        group.addEventListener('click', e => {
+          const btn = e.target.closest('.choice-btn');
+          if (!btn) return;
+          setChoiceValue(name, Number(btn.dataset.value));
+          clearPresetActive();
+          updateAll();
+        });
+      });
+
+      BOOLEAN_FIELDS.forEach(id => {
+        const cb = document.getElementById(id);
+        cb.addEventListener('change', () => {
+          cb.closest('.amenity-card').classList.toggle('checked', cb.checked);
+          clearPresetActive();
+          updateAll();
+        });
+      });
+
+      document.getElementById('modelSelector').addEventListener('change', updateAll);
+
+      document.querySelectorAll('.preset-card').forEach(card => {
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          applyStateToForm(PRESETS[card.dataset.preset]);
+        });
+      });
+
+      document.getElementById('advisorList').addEventListener('click', e => {
+        const btn = e.target.closest('[data-upgrade-field]');
+        if (!btn) return;
+        const field = btn.dataset.upgradeField;
+        const val = Number(btn.dataset.upgradeVal);
+        const state = getFormState();
+        state[field] = val;
+        clearPresetActive();
+        applyStateToForm(state);
+        showToast(`Aggiornato: ${FEATURE_META[field].label} → ${FEATURE_META[field].fmt(val)}`);
+      });
+
+      document.getElementById('btnSaveValuation').addEventListener('click', () => {
+        const state = getFormState();
+        const modelKey = document.getElementById('modelSelector').value;
+        const result = predictProperty(modelKey, state);
+        const items = loadSaved();
+        items.unshift({
+          price: result.prediction,
+          modelKey,
+          state,
+          timestamp: new Date().toLocaleString('it-IT', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
+        });
+        saveList(items.slice(0, 12));
+        renderSaved();
+        showToast('Casa salvata nell\'elenco di confronto.');
+      });
+
+      document.getElementById('savedContainer').addEventListener('click', e => {
+        const loadBtn = e.target.closest('[data-load-saved]');
+        if (loadBtn) {
+          const items = loadSaved();
+          const item = items[Number(loadBtn.dataset.loadSaved)];
+          if (item) {
+            document.getElementById('modelSelector').value = item.modelKey;
+            clearPresetActive();
+            applyStateToForm(item.state);
+            document.getElementById('valutatore').scrollIntoView({ behavior: 'smooth' });
+            showToast('Caratteristiche ricaricate nel calcolatore.');
+          }
+          return;
+        }
+        const delBtn = e.target.closest('[data-del-saved]');
+        if (delBtn) {
+          const items = loadSaved();
+          items.splice(Number(delBtn.dataset.delSaved), 1);
+          saveList(items);
+          renderSaved();
+          showToast('Casa rimossa dall\'elenco.');
+        }
+      });
+
+      document.getElementById('btnClearHistory').addEventListener('click', () => {
+        saveList([]);
+        renderSaved();
+        showToast('Elenco delle case salvate svuotato.');
+      });
+
+      document.getElementById('btnResetTop').addEventListener('click', () => {
+        clearPresetActive();
+        applyStateToForm(PRESETS.average);
+        showToast('Ripristinate le caratteristiche di una casa media.');
+      });
+
+      const doPrint = () => window.print();
+      document.getElementById('btnPrintTop').addEventListener('click', doPrint);
+      document.getElementById('btnPrintDossier').addEventListener('click', doPrint);
+
+      document.getElementById('btnCopySummary').addEventListener('click', async () => {
+        const state = getFormState();
+        const modelKey = document.getElementById('modelSelector').value;
+        const res = predictProperty(modelKey, state);
+        const text = [
+          `AURELIA IMMOBILIARE — Scheda di Stima (${res.model.label})`,
+          `Valore Stimato: ${eurFmt.format(res.prediction)}`,
+          `Fascia Consigliata: ${eurFmt.format(Math.max(0, res.prediction - res.model.test_mae))} – ${eurFmt.format(res.prediction + res.model.test_mae)}`,
+          `Dimensioni e Stanze: ~${numFmt.format(toSqm(state.area))} m² (${numFmt.format(state.area)} piedi²), ${state.bedrooms} camere, ${state.bathrooms} bagni, ${state.stories} piani, ${state.parking} posti auto, ${FEATURE_META.furnishingstatus.fmt(state.furnishingstatus)}`,
+          `Comfort presenti: ${BOOLEAN_FIELDS.filter(f => state[f]).map(f => FEATURE_META[f].label).join(', ') || 'Nessuna dotazione aggiuntiva'}`
+        ].join('\n');
+
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Riepilogo copiato negli appunti.');
+        } catch {
+          showToast('Impossibile copiare automaticamente su questo browser.');
+        }
+      });
+    }
+
+    function clearPresetActive() {
+      document.querySelectorAll('.preset-card').forEach(c => c.classList.remove('active'));
+    }
+
+    initEvents();
+    applyStateToForm(PRESETS.family);
+    renderSaved();
+  </script>
+</body>
+</html>
