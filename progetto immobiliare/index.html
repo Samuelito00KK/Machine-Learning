@@ -48,6 +48,7 @@
 
     html {
       scroll-behavior: smooth;
+      overflow-x: clip;
     }
 
     body {
@@ -55,7 +56,17 @@
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.55;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    main, section, aside, .card {
+      min-width: 0;
+    }
+
+    #valutatore, #analisi, #modelli, #storico, #schedaValore {
+      scroll-margin-top: 86px;
     }
 
     .tabular {
@@ -1671,6 +1682,123 @@
       transform: translateY(0);
     }
 
+    /* ============ MOBILE MENU & STICKY BAR ============ */
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .menu-toggle:hover {
+      border-color: var(--navy);
+      background: var(--surface-warm);
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      padding: 14px 20px 18px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-drawer-links a {
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.94rem;
+      padding: 11px 12px;
+      border-radius: 10px;
+      transition: background 0.15s;
+    }
+
+    .mobile-drawer-links a:hover {
+      background: var(--bg);
+      color: var(--gold-dark);
+    }
+
+    .mobile-drawer-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-drawer-actions .btn {
+      width: 100%;
+      min-height: 44px;
+      font-size: 0.84rem;
+      padding: 10px 12px;
+    }
+
+    .mobile-sticky-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 150;
+      background: rgba(18, 35, 45, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(235, 208, 155, 0.28);
+      color: #ffffff;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 26px rgba(10, 20, 26, 0.28);
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-bar-info {
+      min-width: 0;
+    }
+
+    .mobile-bar-label {
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: rgba(235, 208, 155, 0.9);
+      font-weight: 600;
+    }
+
+    .mobile-bar-price {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: #ffffff;
+    }
+
+    .mobile-sticky-bar .btn-gold {
+      min-height: 40px;
+      padding: 8px 15px;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
     /* ============ RESPONSIVE ============ */
     @media (max-width: 1060px) {
       .hero-inner,
@@ -1688,28 +1816,227 @@
       .saved-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
+      .mobile-sticky-bar {
+        display: flex;
+      }
+      footer {
+        padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      }
+      .toast {
+        bottom: 84px;
+      }
     }
 
-    @media (max-width: 720px) {
+    @media (max-width: 960px) {
       .nav-links {
         display: none;
       }
-      .presets-grid,
-      .counters-grid,
+      .menu-toggle {
+        display: inline-flex;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-inner {
+        height: 64px;
+        padding: 0 16px;
+        gap: 10px;
+      }
+      .brand-mark {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+      }
+      .brand-text strong {
+        font-size: 1.2rem;
+      }
+      .brand-text span {
+        font-size: 0.62rem;
+        letter-spacing: 0.11em;
+      }
+      .nav-actions {
+        display: none;
+      }
+      .container {
+        padding: 0 16px;
+      }
+      .section {
+        padding: 28px 0;
+      }
+      .hero {
+        padding: 34px 16px 48px;
+      }
+      .hero h1 {
+        font-size: clamp(1.95rem, 6.8vw, 2.6rem);
+      }
+      .hero-desc {
+        font-size: 0.94rem;
+      }
+      .hero-kpi {
+        padding: 14px 15px;
+      }
+      .hero-kpi .kpi-value {
+        font-size: 1.5rem;
+      }
+      .presets-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: -22px;
+      }
+      .preset-card {
+        padding: 13px 14px;
+      }
+      .guide-strip {
+        padding: 16px 18px;
+        gap: 14px;
+      }
       .two-col-grid,
       .amenities-grid,
       .saved-grid {
         grid-template-columns: 1fr;
       }
+      .card-pad {
+        padding: 18px;
+      }
+      .val-header,
+      .val-body {
+        padding: 20px 18px;
+      }
+      .model-select {
+        width: 100%;
+        max-width: 100%;
+        font-size: 16px;
+      }
+      input[type="number"] {
+        font-size: 16px !important;
+      }
+      .step-btn,
+      .choice-btn,
+      .btn {
+        min-height: 44px;
+      }
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 80px;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .presets-grid,
+      .counters-grid {
+        grid-template-columns: 1fr;
+      }
+      .area-top {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .area-right-box {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+      }
+      .range-scale span:nth-child(2),
+      .range-scale span:nth-child(3) {
+        display: none;
+      }
       .breakdown-row {
-        grid-template-columns: 125px 1fr 96px;
+        grid-template-columns: 1fr auto;
+        grid-template-areas:
+          "label val"
+          "bar bar";
+        gap: 6px 10px;
+        padding: 8px 0;
+        border-bottom: 1px dashed var(--border);
+      }
+      .breakdown-row:last-child {
+        border-bottom: none;
+      }
+      .bd-label {
+        grid-area: label;
+      }
+      .bd-val {
+        grid-area: val;
+      }
+      .bd-bar-track {
+        grid-area: bar;
+      }
+      .base-summary-box,
+      .total-summary-box {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .table-wrap {
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -6px;
+        padding: 0 6px;
+      }
+      th, td {
+        padding: 10px 7px;
+        font-size: 0.78rem;
+      }
+      .val-badge-row,
+      .range-box-title {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero-eyebrow {
+        font-size: 0.68rem;
+        padding: 5px 11px;
+      }
+      .hero-kpi-grid {
+        gap: 10px;
+      }
+      .hero-kpi .kpi-value {
+        font-size: 1.32rem;
+      }
+      .pill-group.cols-3 {
+        gap: 6px;
+      }
+      .choice-btn {
+        padding: 9px 4px;
+        font-size: 0.76rem;
+      }
+      .choice-btn small {
+        font-size: 0.65rem;
+      }
+      .dossier-actions {
+        grid-template-columns: 1fr;
+      }
+      .dossier-actions .btn-full {
+        grid-column: span 1;
+      }
+      .range-values {
+        grid-template-columns: 1fr;
         gap: 8px;
       }
-      .card-pad {
-        padding: 20px;
+      .range-col.right {
+        text-align: left;
       }
-      .hero {
-        padding: 40px 18px 54px;
+      .range-sep {
+        width: 100%;
+        height: 1px;
+      }
+      .mobile-drawer-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .hero-kpi-grid,
+      .pill-group.cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .hero-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .brand-text span {
+        display: none;
       }
     }
 
@@ -1718,7 +2045,7 @@
       body {
         background: #ffffff;
       }
-      .navbar, .presets-grid, .guide-strip, .advisor-card, .dossier-actions, .model-bar, #storico, footer, .toast {
+      .navbar, .mobile-drawer, .mobile-sticky-bar, .presets-grid, .guide-strip, .advisor-card, .dossier-actions, .model-bar, #storico, footer, .toast {
         display: none !important;
       }
       .hero {
@@ -1766,6 +2093,28 @@
       <div class="nav-actions">
         <button type="button" class="btn btn-outline" id="btnResetTop">Ripristina Casa Media</button>
         <button type="button" class="btn btn-gold" id="btnPrintTop">Stampa Scheda</button>
+      </div>
+
+      <button type="button" class="menu-toggle" id="btnMenuToggle" aria-label="Apri menu di navigazione" aria-expanded="false" aria-controls="mobileDrawer">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer" aria-label="Menu mobile">
+      <nav class="mobile-drawer-links">
+        <a href="#valutatore">Calcola Valore</a>
+        <a href="#schedaValore">Risultato e Fascia di Prezzo</a>
+        <a href="#analisi">Perché Questo Prezzo</a>
+        <a href="#modelli">Affidabilità</a>
+        <a href="#storico">Case Salvate</a>
+      </nav>
+      <div class="mobile-drawer-actions">
+        <button type="button" class="btn btn-outline" id="btnResetMobile">Ripristina Media</button>
+        <button type="button" class="btn btn-gold" id="btnPrintMobile">Stampa Scheda</button>
       </div>
     </div>
   </header>
@@ -2167,7 +2516,7 @@
       </section>
 
       <!-- RIGHT: STICKY LIVE VALUATION DOSSIER -->
-      <aside class="dossier-sticky" aria-live="polite">
+      <aside class="dossier-sticky" id="schedaValore" aria-live="polite">
         <div class="valuation-card">
           <div class="val-header">
             <div class="val-badge-row">
@@ -2377,6 +2726,15 @@
       </p>
     </div>
   </footer>
+
+  <!-- MOBILE STICKY LIVE BAR (visible on tablet & phone) -->
+  <div class="mobile-sticky-bar" aria-live="polite">
+    <div class="mobile-bar-info">
+      <span class="mobile-bar-label" id="mobileLiveSegment">Valore Stimato</span>
+      <span class="mobile-bar-price tabular" id="mobileLivePrice">€ 5.808.535</span>
+    </div>
+    <a href="#schedaValore" class="btn btn-gold">Vedi Scheda ↓</a>
+  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -2898,6 +3256,8 @@
       // Valore principale
       document.getElementById('estimatedPrice').textContent = eurFmt.format(price);
       document.getElementById('activeModelPill').textContent = `Metodo: ${result.model.label}`;
+      const mobilePriceEl = document.getElementById('mobileLivePrice');
+      if (mobilePriceEl) mobilePriceEl.textContent = eurFmt.format(price);
 
       const eurPerSqm = price / sqm;
       document.getElementById('pricePerUnit').textContent = `≈ ${eurFmt.format(eurPerSqm)} / m²`;
@@ -2910,6 +3270,8 @@
       const seg = getMarketSegment(price);
       document.getElementById('segmentBadge').textContent = seg.label;
       document.getElementById('percentileLabel').textContent = seg.pctLabel;
+      const mobileSegEl = document.getElementById('mobileLiveSegment');
+      if (mobileSegEl) mobileSegEl.textContent = `Valore Stimato • ${seg.label.split('•')[0].trim()}`;
 
       const low = Math.max(0, price - mae);
       const high = price + mae;
@@ -3159,15 +3521,42 @@
         showToast('Elenco delle case salvate svuotato.');
       });
 
-      document.getElementById('btnResetTop').addEventListener('click', () => {
+      const doReset = () => {
         clearPresetActive();
         applyStateToForm(PRESETS.average);
         showToast('Ripristinate le caratteristiche di una casa media.');
-      });
+      };
+      document.getElementById('btnResetTop').addEventListener('click', doReset);
 
       const doPrint = () => window.print();
       document.getElementById('btnPrintTop').addEventListener('click', doPrint);
       document.getElementById('btnPrintDossier').addEventListener('click', doPrint);
+
+      // Mobile navigation drawer
+      const menuToggle = document.getElementById('btnMenuToggle');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const closeDrawer = () => {
+        if (!mobileDrawer || !menuToggle) return;
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      };
+      if (menuToggle && mobileDrawer) {
+        menuToggle.addEventListener('click', () => {
+          const isOpen = mobileDrawer.classList.toggle('open');
+          menuToggle.setAttribute('aria-expanded', String(isOpen));
+        });
+        mobileDrawer.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', closeDrawer);
+        });
+        document.getElementById('btnResetMobile')?.addEventListener('click', () => {
+          doReset();
+          closeDrawer();
+        });
+        document.getElementById('btnPrintMobile')?.addEventListener('click', () => {
+          closeDrawer();
+          doPrint();
+        });
+      }
 
       document.getElementById('btnCopySummary').addEventListener('click', async () => {
         const state = getFormState();
